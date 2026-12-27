@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f6f2">
+<title>MY WARDROBE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f2;color:#393735;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:30px 22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;letter-spacing:3px;font-weight:600}
+.subtitle{font-size:11px;color:#999;margin-top:5px;letter-spacing:2px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#eadfe0;display:grid;place-items:center;font-size:20px}
+main{padding:0 20px 100px}
+h1{font-size:29px;font-weight:500;line-height:1.2;margin:24px 0 8px}
+.muted{color:#999;font-size:14px}
+.weather{background:#e8eee8;border-radius:20px;padding:18px;margin:24px 0;display:flex;justify-content:space-between;align-items:center}
+.weather strong{font-size:25px;font-weight:500}
+.weather small{display:block;color:#777;margin-top:5px}
+.weather-icon{font-size:34px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+h2{font-size:19px;font-weight:500;margin:0}
+.link{font-size:13px;color:#a18b91}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:18px;padding:17px;min-height:130px}
+.card-icon{font-size:27px;margin-bottom:12px}
+.card strong{font-size:16px;font-weight:500}
+.card p{font-size:12px;color:#999;margin:6px 0 0}
+.wide{background:#eee7e8;border-radius:20px;padding:20px;margin-top:14px}
+.wide h2{margin-bottom:8px}
+.wide p{font-size:13px;color:#777;line-height:1.5}
+.primary{border:0;background:#a98f96;color:white;border-radius:14px;padding:13px 18px;font-size:14px;margin-top:8px}
+.palette{display:flex;gap:9px;margin-top:15px}
+.dot{width:30px;height:30px;border-radius:50%}
+.empty{background:white;border-radius:18px;padding:22px;text-align:center;color:#999;font-size:13px;line-height:1.6}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee9e4;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#999;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+nav button span{font-size:21px}
+nav button.active{color:#a18b91}
+.page{display:none}
+.page.active{display:block}
+input{max-width:100%}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">MY WARDROBE</div>
+  <div class="subtitle">ТВОЙ ЛИЧНЫЙ СТИЛИСТ</div>
+ </div>
+ <div class="avatar">♡</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <h1>Твой стиль.<br>Твои правила.</h1>
+ <div class="muted">Добро пожаловать в твой гардероб</div>
+
+ <div class="weather">
+  <div><strong>Гомель</strong><small>Погода появится после подключения</small></div>
+  <div class="weather-icon">☁️</div>
+ </div>
+
+ <div class="section-title"><h2>Мой гардероб</h2><span class="link" onclick="showPage('wardrobe')">Открыть →</span></div>
+ <div class="cards">
+  <div class="card" onclick="showPage('wardrobe')"><div class="card-icon">👗</div><strong>Мои вещи</strong><p>Твоя коллекция одежды</p></div>
+  <div class="card" onclick="showPage('outfits')"><div class="card-icon">✨</div><strong>Образы</strong><p>Сочетай и вдохновляйся</p></div>
+  <div class="card" onclick="showPage('calendar')"><div class="card-icon">🗓️</div><strong>Календарь</strong><p>История твоих образов</p></div>
+  <div class="card" onclick="showPage('wishlist')"><div class="card-icon">♡</div><strong>Желания</strong><p>Список покупок</p></div>
+ </div>
+
+ <div class="wide">
+  <h2>Создай свой образ</h2>
+  <p>Собери комплект из вещей своего гардероба и сохрани любимое сочетание.</p>
+  <button class="primary" onclick="showPage('outfits')">Перейти к образам</button>
+ </div>
+
+ <div class="section-title"><h2>Твоя палитра</h2></div>
+ <div class="palette">
+  <div class="dot" style="background:#e8d5d5"></div>
+  <div class="dot" style="background:#dce5dc"></div>
+  <div class="dot" style="background:#e9e1f0"></div>
+  <div class="dot" style="background:#f0e5c9"></div>
+  <div class="dot" style="background:#dce8e9"></div>
+  <div class="dot" style="background:#dedbd7"></div>
+ </div>
+</section>
+
+<section class="page" id="wardrobe">
+ <h1>Мой гардероб</h1>
+ <p class="muted">Все твои любимые вещи в одном месте</p>
+ <div class="empty">👚<br><br>Здесь появятся твои вещи.<br>Скоро добавим загрузку фотографий и умную сортировку.</div>
+</section>
+
+<section class="page" id="outfits">
+ <h1>Мои образы</h1>
+ <p class="muted">Сочетай вещи и создавай комплекты</p>
+ <div class="empty">✨<br><br>Здесь будет конструктор образов с пастельными фонами.</div>
+</section>
+
+<section class="page" id="calendar">
+ <h1>Календарь</h1>
+ <div class="empty">🗓️<br><br>Здесь появится история твоих образов.</div>
+</section>
+
+<section class="page" id="wishlist">
+ <h1>Мои желания</h1>
+ <div class="empty">♡<br><br>Здесь будет список желаемых покупок.</div>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
+ <button onclick="showPage('wardrobe',this)"><span>♧</span>Гардероб</button>
+ <button onclick="showPage('outfits',this)"><span>✧</span>Образы</button>
+ <button onclick="showPage('calendar',this)"><span>▦</span>Календарь</button>
+ <button onclick="showPage('wishlist',this)"><span>♡</span>Желания</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.add('active');
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
