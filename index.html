@@ -1,114 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f6f2">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f8f5f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MY WARDROBE">
+<link rel="apple-touch-icon" href="5B1331A3-0ADD-4568-922B-7C3E049CC079.png">
+<link rel="icon" type="image/png" href="5B1331A3-0ADD-4568-922B-7C3E049CC079.png">
 <title>MY WARDROBE</title>
+
 <style>
+:root{
+ --bg:#f8f5f2;--card:#fff;--text:#393735;--muted:#999;
+ --rose:#b69ba2;--line:#eee8e4;--green:#e8eee8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f8f6f2;color:#393735;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:30px 22px 18px;display:flex;justify-content:space-between;align-items:center}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:19px;letter-spacing:3px;font-weight:600}
-.subtitle{font-size:11px;color:#999;margin-top:5px;letter-spacing:2px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#eadfe0;display:grid;place-items:center;font-size:20px}
-main{padding:0 20px 100px}
-h1{font-size:29px;font-weight:500;line-height:1.2;margin:24px 0 8px}
-.muted{color:#999;font-size:14px}
-.weather{background:#e8eee8;border-radius:20px;padding:18px;margin:24px 0;display:flex;justify-content:space-between;align-items:center}
+.subtitle{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:2px}
+main{padding:0 18px 110px;max-width:760px;margin:auto}
+h1{font-size:29px;font-weight:500;line-height:1.2;margin:25px 0 8px}
+h2{font-size:20px;font-weight:500;margin:0}
+h3{font-size:16px;font-weight:500;margin:0 0 10px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:14px}
+.page{display:none}.page.active{display:block}
+.weather{background:var(--green);border-radius:23px;padding:20px;margin:25px 0;
+ display:flex;justify-content:space-between;align-items:center}
 .weather strong{font-size:25px;font-weight:500}
-.weather small{display:block;color:#777;margin-top:5px}
-.weather-icon{font-size:34px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
-h2{font-size:19px;font-weight:500;margin:0}
-.link{font-size:13px;color:#a18b91}
+.weather small{display:block;color:#777;margin-top:6px}
+.weather-icon{font-size:35px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border-radius:18px;padding:17px;min-height:130px}
+.card{background:var(--card);border-radius:20px;padding:17px;min-height:125px}
 .card-icon{font-size:27px;margin-bottom:12px}
 .card strong{font-size:16px;font-weight:500}
-.card p{font-size:12px;color:#999;margin:6px 0 0}
-.wide{background:#eee7e8;border-radius:20px;padding:20px;margin-top:14px}
-.wide h2{margin-bottom:8px}
-.wide p{font-size:13px;color:#777;line-height:1.5}
-.primary{border:0;background:#a98f96;color:white;border-radius:14px;padding:13px 18px;font-size:14px;margin-top:8px}
-.palette{display:flex;gap:9px;margin-top:15px}
-.dot{width:30px;height:30px;border-radius:50%}
-.empty{background:white;border-radius:18px;padding:22px;text-align:center;color:#999;font-size:13px;line-height:1.6}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee9e4;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
-nav button{background:none;border:0;color:#999;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.card p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.wide{background:#eee7e8;border-radius:20px;padding:20px;margin-top:15px}
+button,.button{border:0;border-radius:13px;padding:13px 17px;
+ font-size:14px;background:#eee7e8;color:var(--text);cursor:pointer}
+.primary{background:var(--rose);color:white}
+.secondary{background:#eee9e5}
+.danger{background:#f5e6e5;color:#a35f5a}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);
+ border-radius:12px;background:white;color:var(--text);font:inherit;margin:6px 0 12px}
+label{font-size:13px;color:#777;display:block;margin-top:8px}
+.formbox{background:white;border-radius:18px;padding:17px;margin:15px 0}
+.empty{background:white;border-radius:18px;padding:22px;text-align:center;
+ color:var(--muted);font-size:13px;line-height:1.7;margin:15px 0}
+.item{background:white;border-radius:17px;padding:12px;margin:10px 0;
+ display:flex;gap:12px;align-items:center}
+.item img{width:76px;height:90px;object-fit:contain;background:#f8f5f2;border-radius:12px}
+.item-info{flex:1;min-width:0}
+.item-info strong{display:block;font-weight:500;margin-bottom:5px}
+.item-info small{color:var(--muted)}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.item-actions button{padding:7px 10px;font-size:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pills button{padding:9px 12px}
+.palette{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd}
+.outfit-canvas{background:#f1e5e5;border-radius:20px;min-height:240px;padding:15px;
+ display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin:12px 0}
+.outfit-canvas img{width:30%;height:130px;object-fit:contain;background:#ffffff88;border-radius:12px}
+.stat{background:white;border-radius:16px;padding:16px;margin:9px 0}
+.stat strong{font-size:25px;font-weight:500;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:#999;font-size:10px;padding:4px 2px;
+ display:flex;flex-direction:column;align-items:center;gap:5px}
 nav button span{font-size:21px}
-nav button.active{color:#a18b91}
-.page{display:none}
-.page.active{display:block}
-input{max-width:100%}
+nav button.active{color:var(--rose)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+small{color:var(--muted)}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 <header>
  <div>
   <div class="logo">MY WARDROBE</div>
   <div class="subtitle">ТВОЙ ЛИЧНЫЙ СТИЛИСТ</div>
  </div>
- <div class="avatar">♡</div>
+ <div style="font-size:25px;color:#a98f96">♡</div>
 </header>
 
 <main>
+
 <section class="page active" id="home">
  <h1>Твой стиль.<br>Твои правила.</h1>
- <div class="muted">Добро пожаловать в твой гардероб</div>
+ <div class="muted">Твой личный гардероб и пространство стиля</div>
 
  <div class="weather">
-  <div><strong>Гомель</strong><small>Погода появится после подключения</small></div>
-  <div class="weather-icon">☁️</div>
+  <div><strong>Гомель</strong><small id="weatherText">Загружаем погоду...</small></div>
+  <div class="weather-icon" id="weatherIcon">☁️</div>
  </div>
 
- <div class="section-title"><h2>Мой гардероб</h2><span class="link" onclick="showPage('wardrobe')">Открыть →</span></div>
+ <div class="section-title"><h2>Мой гардероб</h2><span onclick="showPage('wardrobe')">Открыть →</span></div>
  <div class="cards">
   <div class="card" onclick="showPage('wardrobe')"><div class="card-icon">👗</div><strong>Мои вещи</strong><p>Твоя коллекция одежды</p></div>
-  <div class="card" onclick="showPage('outfits')"><div class="card-icon">✨</div><strong>Образы</strong><p>Сочетай и вдохновляйся</p></div>
-  <div class="card" onclick="showPage('calendar')"><div class="card-icon">🗓️</div><strong>Календарь</strong><p>История твоих образов</p></div>
+  <div class="card" onclick="showPage('outfits')"><div class="card-icon">✨</div><strong>Образы</strong><p>Создавай сочетания</p></div>
+  <div class="card" onclick="showPage('calendar')"><div class="card-icon">🗓️</div><strong>Календарь</strong><p>История образов</p></div>
   <div class="card" onclick="showPage('wishlist')"><div class="card-icon">♡</div><strong>Желания</strong><p>Список покупок</p></div>
+  <div class="card" onclick="showPage('travel')"><div class="card-icon">🧳</div><strong>Путешествия</strong><p>Гардероб в поездку</p></div>
+  <div class="card" onclick="showPage('stats')"><div class="card-icon">📊</div><strong>Аналитика</strong><p>Твой стиль в цифрах</p></div>
  </div>
 
  <div class="wide">
-  <h2>Создай свой образ</h2>
-  <p>Собери комплект из вещей своего гардероба и сохрани любимое сочетание.</p>
-  <button class="primary" onclick="showPage('outfits')">Перейти к образам</button>
- </div>
-
- <div class="section-title"><h2>Твоя палитра</h2></div>
- <div class="palette">
-  <div class="dot" style="background:#e8d5d5"></div>
-  <div class="dot" style="background:#dce5dc"></div>
-  <div class="dot" style="background:#e9e1f0"></div>
-  <div class="dot" style="background:#f0e5c9"></div>
-  <div class="dot" style="background:#dce8e9"></div>
-  <div class="dot" style="background:#dedbd7"></div>
+  <h2>Твой гардероб - твои возможности</h2>
+  <p>Добавляй вещи, собирай комплекты, планируй образы и открывай новые сочетания.</p>
+  <button class="primary" onclick="showPage('wardrobe')">Добавить первую вещь</button>
  </div>
 </section>
 
 <section class="page" id="wardrobe">
  <h1>Мой гардероб</h1>
- <p class="muted">Все твои любимые вещи в одном месте</p>
- <div class="empty">👚<br><br>Здесь появятся твои вещи.<br>Скоро добавим загрузку фотографий и умную сортировку.</div>
+ <p class="muted">Все твои вещи в одном месте</p>
+ <button class="primary" onclick="document.getElementById('addForm').classList.toggle('hidden')">＋ Добавить вещь</button>
+
+ <div class="formbox hidden" id="addForm">
+  <h3>Новая вещь</h3>
+  <label>Фотография</label>
+  <input type="file" id="clothesPhoto" accept="image/*">
+  <label>Название</label>
+  <input id="clothesName" placeholder="Например, белая рубашка">
+  <label>Категория</label>
+  <select id="clothesCategory">
+   <option>Верх</option><option>Низ</option><option>Платья</option>
+   <option>Верхняя одежда</option><option>Обувь</option><option>Сумки</option>
+   <option>Аксессуары</option><option>Спорт</option><option>Другое</option>
+  </select>
+  <label>Цвет</label>
+  <select id="clothesColor">
+   <option>Белый</option><option>Черный</option><option>Бежевый</option>
+   <option>Серый</option><option>Коричневый</option><option>Розовый</option>
+   <option>Красный</option><option>Голубой</option><option>Синий</option>
+   <option>Зеленый</option><option>Желтый</option><option>Фиолетовый</option>
+   <option>Другой</option>
+  </select>
+  <label>Сезон</label>
+  <select id="clothesSeason"><option>Весна</option><option>Лето</option><option>Осень</option><option>Зима</option><option>Всесезонная</option></select>
+  <label>Стиль</label>
+  <select id="clothesStyle"><option>Повседневный</option><option>Классический</option><option>Романтичный</option><option>Спортивный</option><option>Деловой</option><option>Вечерний</option><option>Другой</option></select>
+  <label>Материал (можно уточнить позже)</label>
+  <input id="clothesMaterial" placeholder="Например, хлопок">
+  <button class="primary" onclick="addClothing()">Сохранить вещь</button>
+ </div>
+
+ <input id="wardrobeSearch" placeholder="Поиск по гардеробу..." oninput="renderWardrobe()">
+ <div class="pills">
+  <button onclick="filterCategory='Все';renderWardrobe()">Все</button>
+  <button onclick="filterCategory='Верх';renderWardrobe()">Верх</button>
+  <button onclick="filterCategory='Низ';renderWardrobe()">Низ</button>
+  <button onclick="filterCategory='Платья';renderWardrobe()">Платья</button>
+  <button onclick="filterCategory='Обувь';renderWardrobe()">Обувь</button>
+ </div>
+ <div id="wardrobeList"></div>
 </section>
 
 <section class="page" id="outfits">
  <h1>Мои образы</h1>
- <p class="muted">Сочетай вещи и создавай комплекты</p>
- <div class="empty">✨<br><br>Здесь будет конструктор образов с пастельными фонами.</div>
+ <p class="muted">Собирай комплекты из своих настоящих вещей</p>
+ <div class="formbox">
+  <label>Название образа</label>
+  <input id="outfitName" placeholder="Например, прогулка">
+  <label>Фон коллажа</label>
+  <div class="palette">
+   <div class="dot" style="background:#f1e5e5" onclick="setBg('#f1e5e5')"></div>
+   <div class="dot" style="background:#e8eee8" onclick="setBg('#e8eee8')"></div>
+   <div class="dot" style="background:#eee8f3" onclick="setBg('#eee8f3')"></div>
+   <div class="dot" style="background:#f4eddc" onclick="setBg('#f4eddc')"></div>
+   <div class="dot" style="background:#e3eeee" onclick="setBg('#e3eeee')"></div>
+   <div class="dot" style="background:#fff" onclick="setBg('#fff')"></div>
+   <div class="dot" style="background:#e8e5e1" onclick="setBg('#e8e5e1')"></div>
+  </div>
+  <div id="outfitCanvas" class="outfit-canvas"></div>
+  <p class="muted">Выбери вещи ниже, чтобы добавить их в образ.</p>
+  <div id="outfitPicker"></div>
+  <label>Дата образа</label>
+  <input type="date" id="outfitDate">
+  <button class="primary" onclick="saveOutfit()">Сохранить образ</button>
+ </div>
+ <div id="outfitList"></div>
 </section>
 
 <section class="page" id="calendar">
  <h1>Календарь</h1>
- <div class="empty">🗓️<br><br>Здесь появится история твоих образов.</div>
+ <p class="muted">История твоих образов</p>
+ <label>Выбери дату</label>
+ <input type="date" id="calendarDate" onchange="renderCalendar()">
+ <div id="calendarList"></div>
 </section>
 
 <section class="page" id="wishlist">
  <h1>Мои желания</h1>
- <div class="empty">♡<br><br>Здесь будет список желаемых покупок.</div>
+ <p class="muted">Покупки, о которых ты мечтаешь</p>
+ <div class="formbox">
+  <label>Название вещи</label>
+  <input id="wishName" placeholder="Например, бежевый тренч">
+  <label>Ссылка на товар (необязательно)</label>
+  <input id="wishLink" placeholder="https://...">
+  <label>Цена</label>
+  <input id="wishPrice" type="number" placeholder="0">
+  <button class="primary" onclick="addWish()">Добавить в желания</button>
+ </div>
+ <div id="wishList"></div>
 </section>
+
+<section class="page" id="travel">
+ <h1>Путешествия</h1>
+ <p class="muted">Планируй гардероб для поездок</p>
+ <div class="formbox">
+  <label>Город поездки</label>
+  <input id="tripCity" placeholder="Например, Париж">
+  <label>Дата начала</label>
+  <input id="tripStart" type="date">
+  <label>Дата окончания</label>
+  <input id="tripEnd" type="date">
+  <label>Заметки</label>
+  <textarea id="tripNotes" placeholder="Планы, мероприятия, пожелания"></textarea>
+  <button class="primary" onclick="addTrip()">Сохранить поездку</button>
+ </div>
+ <div id="tripList"></div>
+</section>
+
+<section class="page" id="stats">
+ <h1>Аналитика</h1>
+ <p class="muted">Немного цифр о твоем гардеробе</p>
+ <div id="statsContent"></div>
+</section>
+
+<section class="page" id="settings">
+ <h1>Настройки и данные</h1>
+ <p class="muted">Твои данные хранятся на этом устройстве.</p>
+ <div class="formbox">
+  <h3>Резервная копия</h3>
+  <p class="muted">Сохрани вещи, фотографии, образы и списки в файл, чтобы потом восстановить их.</p>
+  <button class="primary" onclick="exportBackup()">Скачать резервную копию</button>
+  <hr>
+  <label>Восстановить из копии</label>
+  <input type="file" id="backupFile" accept=".json,application/json">
+  <button onclick="importBackup()">Восстановить данные</button>
+ </div>
+ <div class="formbox">
+  <h3>Хранение</h3>
+  <p class="muted">Данные не отправляются в GitHub. Они сохраняются в хранилище браузера на устройстве.</p>
+  <button class="danger" onclick="clearAll()">Удалить все данные</button>
+ </div>
+</section>
+
 </main>
 
 <nav>
@@ -120,14 +264,265 @@ input{max-width:100%}
 </nav>
 
 <script>
+const DB_NAME='myWardrobeDB';
+let db, data={clothes:[],outfits:[],wishes:[],trips:[]};
+let filterCategory='Все', selectedItems=[], outfitBg='#f1e5e5';
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+  request.onupgradeneeded=()=>{
+   if(!request.result.objectStoreNames.contains('app'))
+    request.result.createObjectStore('app');
+  };
+  request.onsuccess=()=>{db=request.result;resolve()};
+  request.onerror=()=>reject(request.error);
+ });
+}
+async function loadData(){
+ await openDB();
+ return new Promise(resolve=>{
+  const tx=db.transaction('app','readonly');
+  const req=tx.objectStore('app').get('data');
+  req.onsuccess=()=>{if(req.result)data=req.result;resolve()};
+  req.onerror=()=>resolve();
+ });
+}
+function saveData(){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('app','readwrite');
+  tx.objectStore('app').put(data,'data');
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+}
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn) btn.classList.add('active');
+ if(btn)btn.classList.add('active');
  else document.querySelectorAll('nav button')[0].classList.add('active');
  window.scrollTo(0,0);
+ renderAll();
 }
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const max=1100,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/webp',.88));
+   };
+   img.onerror=reject;img.src=reader.result;
+  };
+  reader.onerror=reject;reader.readAsDataURL(file);
+ });
+}
+async function addClothing(){
+ const file=document.getElementById('clothesPhoto').files[0];
+ if(!file){alert('Добавь фотографию вещи.');return}
+ const name=document.getElementById('clothesName').value.trim();
+ if(!name){alert('Напиши название вещи.');return}
+ const image=await compressImage(file);
+ data.clothes.push({
+  id:Date.now(),name,image,
+  category:clothesCategory.value,color:clothesColor.value,
+  season:clothesSeason.value,style:clothesStyle.value,
+  material:clothesMaterial.value,status:'В гардеробе',
+  added:new Date().toISOString(),worn:0
+ });
+ await saveData();
+ clothesName.value='';clothesPhoto.value='';clothesMaterial.value='';
+ addForm.classList.add('hidden');renderAll();
+ alert('Вещь добавлена в гардероб 💗');
+}
+function renderWardrobe(){
+ const list=document.getElementById('wardrobeList');
+ if(!list)return;
+ const q=(wardrobeSearch.value||'').toLowerCase();
+ const items=data.clothes.filter(x=>
+  (filterCategory==='Все'||x.category===filterCategory)&&
+  (x.name.toLowerCase().includes(q)||x.color.toLowerCase().includes(q)));
+ if(!items.length){list.innerHTML='<div class="empty">Пока здесь нет вещей.<br>Добавь первую фотографию своего гардероба.</div>';return}
+ list.innerHTML=items.map(x=>`
+ <div class="item">
+  <img src="${x.image}">
+  <div class="item-info">
+   <strong>${esc(x.name)}</strong>
+   <small>${esc(x.category)} · ${esc(x.color)} · ${esc(x.season)}</small><br>
+   <small>${esc(x.status)}</small>
+   <div class="item-actions">
+    <button onclick="toggleStatus(${x.id})">Статус</button>
+    <button onclick="addToOutfit(${x.id})">＋ В образ</button>
+    <button class="danger" onclick="deleteClothing(${x.id})">Удалить</button>
+   </div>
+  </div>
+ </div>`).join('');
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function deleteClothing(id){
+ if(!confirm('Удалить эту вещь из гардероба?'))return;
+ data.clothes=data.clothes.filter(x=>x.id!==id);
+ await saveData();renderAll();
+}
+async function toggleStatus(id){
+ const x=data.clothes.find(a=>a.id===id);
+ const statuses=['В гардеробе','В стирке','В химчистке','Сезонное хранение','Недоступна'];
+ x.status=statuses[(statuses.indexOf(x.status)+1)%statuses.length];
+ await saveData();renderAll();
+}
+function addToOutfit(id){
+ if(!selectedItems.includes(id))selectedItems.push(id);
+ showPage('outfits');
+ renderPicker();
+}
+function setBg(color){
+ outfitBg=color;outfitCanvas.style.background=color;
+}
+function renderPicker(){
+ outfitPicker.innerHTML=data.clothes.map(x=>`
+ <label style="display:flex;align-items:center;gap:9px;background:#faf8f6;padding:8px;border-radius:10px">
+ <input type="checkbox" style="width:auto;margin:0" ${selectedItems.includes(x.id)?'checked':''}
+ onchange="pickItem(${x.id},this.checked)">
+ <img src="${x.image}" style="width:42px;height:48px;object-fit:contain">
+ ${esc(x.name)}
+ </label>`).join('');
+ renderCanvas();
+}
+function pickItem(id,checked){
+ if(checked){if(!selectedItems.includes(id))selectedItems.push(id)}
+ else selectedItems=selectedItems.filter(x=>x!==id);
+ renderCanvas();
+}
+function renderCanvas(){
+ outfitCanvas.style.background=outfitBg;
+ const items=selectedItems.map(id=>data.clothes.find(x=>x.id===id)).filter(Boolean);
+ outfitCanvas.innerHTML=items.length?items.map(x=>`<img src="${x.image}" alt="${esc(x.name)}">`).join(''):'<span class="muted">Выбери вещи для своего образа</span>';
+}
+async function saveOutfit(){
+ if(!selectedItems.length){alert('Сначала выбери вещи для образа.');return}
+ const name=outfitName.value.trim()||'Мой образ';
+ data.outfits.push({id:Date.now(),name,items:[...selectedItems],
+  date:outfitDate.value||new Date().toISOString().slice(0,10),bg:outfitBg});
+ for(const id of selectedItems){const x=data.clothes.find(a=>a.id===id);if(x)x.worn++}
+ selectedItems=[];outfitName.value='';await saveData();renderAll();
+ alert('Образ сохранен ✨');
+}
+function renderOutfits(){
+ outfitPicker=document.getElementById('outfitPicker');
+ if(!outfitPicker)return;
+ renderPicker();
+ outfitList.innerHTML=data.outfits.slice().reverse().map(x=>{
+  const imgs=x.items.map(id=>data.clothes.find(a=>a.id===id)).filter(Boolean);
+  return `<div class="formbox"><strong>${esc(x.name)}</strong><p class="muted">${x.date}</p>
+  <div class="outfit-canvas" style="background:${x.bg}">${imgs.map(i=>`<img src="${i.image}">`).join('')}</div>
+  <button onclick="wearOutfit(${x.id})">Надела сегодня</button>
+  <button class="danger" onclick="deleteOutfit(${x.id})">Удалить</button></div>`;
+ }).join('');
+}
+async function deleteOutfit(id){
+ data.outfits=data.outfits.filter(x=>x.id!==id);await saveData();renderAll();
+}
+async function wearOutfit(id){
+ const x=data.outfits.find(a=>a.id===id);
+ if(x)x.date=new Date().toISOString().slice(0,10);
+ await saveData();renderAll();alert('Дата образа обновлена.');
+}
+function renderCalendar(){
+ const date=calendarDate.value;
+ const items=data.outfits.filter(x=>!date||x.date===date);
+ calendarList.innerHTML=items.length?items.map(x=>`<div class="stat"><strong>${esc(x.name)}</strong><p class="muted">${x.date}</p></div>`).join(''):'<div class="empty">На эту дату образов пока нет.</div>';
+}
+async function addWish(){
+ const name=wishName.value.trim();if(!name){alert('Напиши название покупки.');return}
+ data.wishes.push({id:Date.now(),name,link:wishLink.value,price:wishPrice.value,done:false});
+ wishName.value='';wishLink.value='';wishPrice.value='';
+ await saveData();renderAll();
+}
+async function toggleWish(id){
+ const x=data.wishes.find(a=>a.id===id);x.done=!x.done;await saveData();renderAll();
+}
+async function deleteWish(id){
+ data.wishes=data.wishes.filter(x=>x.id!==id);await saveData();renderAll();
+}
+function renderWishes(){
+ wishList.innerHTML=data.wishes.length?data.wishes.map(x=>`
+ <div class="stat"><strong>${esc(x.name)}</strong>
+ <p class="muted">${x.price?esc(x.price)+'':'Цена не указана'}</p>
+ ${x.link?`<a href="${esc(x.link)}" target="_blank">Открыть товар</a>`:''}
+ <div class="item-actions"><button onclick="toggleWish(${x.id})">${x.done?'Куплено':'Отметить купленным'}</button>
+ <button class="danger" onclick="deleteWish(${x.id})">Удалить</button></div></div>`).join(''):'<div class="empty">Список желаний пока пуст.</div>';
+}
+async function addTrip(){
+ if(!tripCity.value.trim()){alert('Укажи город поездки.');return}
+ data.trips.push({id:Date.now(),city:tripCity.value,start:tripStart.value,end:tripEnd.value,notes:tripNotes.value});
+ tripCity.value='';tripStart.value='';tripEnd.value='';tripNotes.value='';
+ await saveData();renderAll();
+}
+function renderTrips(){
+ tripList.innerHTML=data.trips.length?data.trips.slice().reverse().map(x=>`
+ <div class="stat"><strong>🧳 ${esc(x.city)}</strong><p class="muted">${x.start||''} - ${x.end||''}</p>
+ <p>${esc(x.notes)}</p><button class="danger" onclick="deleteTrip(${x.id})">Удалить поездку</button></div>`).join(''):'<div class="empty">Запланированные поездки появятся здесь.</div>';
+}
+async function deleteTrip(id){
+ data.trips=data.trips.filter(x=>x.id!==id);await saveData();renderAll();
+}
+function renderStats(){
+ const total=data.clothes.length;
+ const outfits=data.outfits.length;
+ const worn=data.clothes.filter(x=>x.worn>0).length;
+ const unused=data.clothes.filter(x=>x.worn===0).length;
+ statsContent.innerHTML=`
+ <div class="stat"><strong>${total}</strong>Всего вещей</div>
+ <div class="stat"><strong>${outfits}</strong>Сохранено образов</div>
+ <div class="stat"><strong>${worn}</strong>Вещей, использованных в образах</div>
+ <div class="stat"><strong>${unused}</strong>Вещей, еще не добавленных в образы</div>
+ <div class="stat"><strong>${data.wishes.length}</strong>Желаний в списке</div>`;
+}
+function renderAll(){
+ renderWardrobe();renderOutfits();renderCalendar();renderWishes();renderTrips();renderStats();
+}
+async function exportBackup(){
+ const json=JSON.stringify(data);
+ const blob=new Blob([json],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='my-wardrobe-backup.json';a.click();
+ URL.revokeObjectURL(url);
+}
+async function importBackup(){
+ const file=backupFile.files[0];if(!file){alert('Выбери файл резервной копии.');return}
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!imported.clothes||!imported.outfits)throw new Error();
+  if(!confirm('Заменить текущие данные данными из резервной копии?'))return;
+  data=imported;await saveData();renderAll();alert('Резервная копия восстановлена.');
+ }catch(e){alert('Не удалось прочитать файл резервной копии.')}
+}
+async function clearAll(){
+ if(!confirm('Точно удалить все вещи, образы и остальные данные? Это нельзя отменить.'))return;
+ data={clothes:[],outfits:[],wishes:[],trips:[]};await saveData();renderAll();
+}
+async function loadWeather(){
+ try{
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=52.4345&longitude=30.9754&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m&timezone=Europe%2FMinsk');
+  const j=await r.json(),w=j.current;
+  weatherText.textContent=`${Math.round(w.temperature_2m)}°C · ощущается ${Math.round(w.apparent_temperature)}°C · ветер ${Math.round(w.wind_speed_10m)} км/ч · влажность ${w.relative_humidity_2m}%`;
+  weatherIcon.textContent=w.precipitation>0?'🌧️':'☁️';
+ }catch(e){weatherText.textContent='Не удалось загрузить погоду. Проверь подключение к интернету.'}
+}
+async function init(){
+ await loadData();
+ renderAll();
+ outfitDate.value=new Date().toISOString().slice(0,10);
+ calendarDate.value=new Date().toISOString().slice(0,10);
+ loadWeather();
+}
+init();
 </script>
 </body>
 </html>
